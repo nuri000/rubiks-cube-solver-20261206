@@ -177,52 +177,51 @@ const fCG=fn(2,
 const p1L=(md)=>[
   ic(0),ls(16),BL,LP,lg(16),lg(15),GE,BI(1),BL,
     lg(14),lg(16),AD,l8b(oVS),ls(18),
-    ...(md==0?[
+    ...(md<2?[
       lg(10),lg(18),AD,ic(1),SHL,l16(oTM),ls(23),
       lg(23),ic(4),SRU,l8b(oTD0),lg(11),GT,BI(0),
       lg(9),lg(18),AD,ic(2),SHL,l32(oFT),lt(24),ic(4),SRS,ls(25),
       lg(25),l8b(oFD),lg(11),GT,BI(0),
       lg(24),ic(15),AN,ls(26),
       lg(23),lg(26),OR,ic(1),SHL,l16(oT),ls(17),
-      lg(11),ic(3),GT,IF,
+      ...(md==1?[
         lg(25),ic(W),ML,lg(17),AD,ic(H),ML,ls(24),bm(24),ls(29),
-        lg(24),lg(28),SRU,ic(2),SHL,lg(27),AD,l32(0),lg(29),AN,lg(29),NE,BI(1),
-      EN,
-    ]:md==1?[
+        lg(24),lg(28),SRU,ic(2),SHL,lg(27),AD,l32(0),lg(29),AN,lg(29),NE,BI(0),
+      ]:[]),
+    ]:md<4?[
       lg(9),lg(18),AD,ic(2),SHL,l32(oFT),lt(24),ic(4),SRS,ls(25),
-      lg(11),ic(6),EQ,IF,lg(25),l8b(oFD),ic(6),GT,BI(1),EN,
+      ...(md==2?[lg(25),l8b(oFD),ic(6),GT,BI(0)]:[]),
       lg(24),ic(15),AN,ls(26),
       lg(10),lg(18),AD,ic(1),SHL,l16(oTM),lt(23),lg(26),OR,ic(1),SHL,l16(oT),ls(17),
       lg(25),ic(W),ML,lg(17),AD,ic(H),ML,ls(24),bm(24),ls(29),
-      lg(24),lg(28),SRU,ic(2),SHL,lg(27),AD,l32(0),lg(29),AN,lg(29),NE,BI(0),
+      lg(24),ic(md==2?16:13),SRU,ic(2),SHL,l32(md==2?oB6:oB7),lg(29),AN,lg(29),NE,BI(0),
     ]:[
       lg(9),lg(18),AD,ic(2),SHL,l32(oFT),lt(24),ic(4),SRS,ls(25),
       lg(24),ic(15),AN,ls(26),
       lg(10),lg(18),AD,ic(1),SHL,l16(oTM),lg(26),OR,ic(1),SHL,l16(oT),ls(17),
-      ...(md==2?[
-        lg(25),ic(W),ML,lg(17),AD,lt(29),ic(5),SRU,ic(2),SHL,lg(27),AD,l32(0),ic(1),lg(29),SHL,AN,EZ,BI(0),
+      ...(md<6?[
+        lg(25),ic(W),ML,lg(17),AD,lt(29),ic(5),SRU,ic(2),SHL,l32(md==4?oL8:oL9),ic(1),lg(29),SHL,AN,EZ,BI(0),
       ]:[]),
     ]),
     lg(25),lg(17),OR,EZ,BI(0),
     lg(13),lg(16),AD,l8b(oVM),ls(24),
     lg(12),lg(24),AD,ic(1),SHL,l16(oU),ls(30),
-    ...(md<2?[
+    ...(md<4?[
       lg(21),IF,lg(21),lg(30),lg(23),lg(20),lg(7),lg(11),CL(3),lt(29),EZ,BI(1),EL,lg(7),ls(29),EN,
     ]:[lg(7),ls(29)]),
     lg(6),lg(24),s8(oPP),
     lg(25),lg(26),ic(4),SHL,lg(1),OR,l8b(oSM),lg(17),lg(30),lg(11),lg(24),l8b(oQ),lg(6),ic(1),AD,lg(29),CL(4),
     rH(0),rH(1),GT,lg(6),lg(4),AD,rH(3),GT,OR,IF,RT,EN,
-    ...(md<2?[rH(3),lg(19),NE,IF,rH(3),lt(19),lg(6),SB,lg(4),SB,ls(8),ggW(8,lg(22)),ls(21),EN]:[]),
+    ...(md<4?[rH(3),lg(19),NE,IF,rH(3),lt(19),lg(6),SB,lg(4),SB,ls(8),ggW(8,lg(22)),ls(21),EN]:[]),
   EN,lg(16),ic(1),AD,ls(16),BR(0),EN,EN,RT
 ];
 const fP1=fn(23,
   lg(4),EZ,IF,lg(0),lg(2),OR,EZ,IF,lg(6),lg(3),lg(5),ic(-1),lg(5),ic(6),LT,SL,lg(7),CL(0),EN,RT,EN,
   rH(3),lg(6),SB,lg(4),SB,lt(8),ic(0),LT,IF,RT,EN,
-  lg(0),ic(18),ML,ls(9),lg(2),ic(18),ML,ls(10),lg(4),ic(1),SB,ls(11),
-  lg(3),ic(18),ML,ls(12),lg(5),ic(18),ML,ls(13),
-  lg(1),ic(7),ML,lg(5),AD,ic(18),ML,ls(14),lg(5),l8b(oVL),ls(15),
-  lg(11),EZ,IF,
-    wH(0,[rH(0),ic(1),AD]),ic(0),ls(16),
+  lg(4),ic(1),SB,lt(11),EZ,IF,
+    wH(0,[rH(0),ic(1),AD]),
+    lg(0),ic(18),ML,ls(9),lg(2),ic(18),ML,ls(10),lg(3),ic(18),ML,ls(12),lg(5),ic(18),ML,ls(13),
+    lg(1),ic(7),ML,lg(5),AD,ic(18),ML,ls(14),lg(5),l8b(oVL),ls(15),ic(0),ls(16),
     BL,LP,lg(16),lg(15),GE,BI(1),BL,
       lg(13),lg(16),AD,l8b(oVM),lt(17),ic(3),RU,ic(1),EQ,BI(0),
       lg(17),l8b(oQ),ic(3),RU,EZ,BI(0),
@@ -236,21 +235,19 @@ const fP1=fn(23,
   wH(0,[rH(0),ic(2),AD,lt(24)]),
   lg(24),rH(1),GT,IF,RT,EN,
   lg(24),rH(2),GE,IF,CL(1),IF,RT,EN,EN,
-  lg(11),ic(6),LT,IF,
-    rH(3),ls(19),lg(1),ic(4),SHL,ls(20),ic(5),ls(22),ggW(8,lg(22)),ls(21),
-    ic(22),ic(19),lg(11),ic(4),EQ,SL,ls(28),ic(oB4),ic(oB5),lg(11),ic(4),EQ,SL,ls(27),
-    p1L(0),
-  EN,
+  lg(0),ic(18),ML,ls(9),lg(2),ic(18),ML,ls(10),lg(3),ic(18),ML,ls(12),lg(5),ic(18),ML,ls(13),
+  lg(1),ic(7),ML,lg(5),AD,ic(18),ML,ls(14),lg(5),l8b(oVL),ls(15),
   lg(11),ic(8),LT,IF,
-    rH(3),ls(19),lg(1),ic(4),SHL,ls(20),ic(5),ic(4),lg(11),ic(6),EQ,SL,ls(22),ggW(8,lg(22)),ls(21),
-    ic(16),ic(13),lg(11),ic(6),EQ,SL,ls(28),ic(oB6),ic(oB7),lg(11),ic(6),EQ,SL,ls(27),
-    p1L(1),
+    rH(3),ls(19),lg(1),ic(4),SHL,ls(20),
+    ic(5),ic(4),lg(11),ic(7),LT,SL,ls(22),ggW(8,lg(22)),ls(21),
+    lg(11),ic(4),LT,IF,p1L(0),EN,
+    lg(11),ic(6),LT,IF,ic(22),ic(19),lg(11),ic(4),EQ,SL,ls(28),ic(oB4),ic(oB5),lg(11),ic(4),EQ,SL,ls(27),p1L(1),EN,
+    lg(11),ic(6),EQ,IF,p1L(2),EN,
+    p1L(3),
   EN,
-  lg(11),ic(10),LT,IF,
-    ic(oL8),ic(oL9),lg(11),ic(8),EQ,SL,ls(27),
-    p1L(2),
-  EN,
-  p1L(3)
+  lg(11),ic(8),EQ,IF,p1L(4),EN,
+  lg(11),ic(9),EQ,IF,p1L(5),EN,
+  p1L(6)
 );
 const fP0=fn(1,
   rH(3),lg(4),SB,lt(6),ic(0),LT,IF,RT,EN,
@@ -395,7 +392,10 @@ const fL9=fn(10,
   ic(0),ls(0),BL,LP,lg(0),ic(N1),GE,BI(1),BL,
     lg(0),ic(W),ML,ls(1),ic(0),ls(2),ic(0),ls(3),
     BL,LP,lg(3),ic(W),GE,BI(1),
-      lg(1),lg(3),AD,lt(9),ic(5),SRU,ic(2),SHL,l32(oL8),ic(1),lg(9),SHL,AN,IF,
+      lg(1),lg(3),AD,lt(9),ic(5),SRU,ic(2),SHL,l32(oL8),lt(5),EZ,IF,
+        lg(3),ic(32),lg(9),ic(31),AN,SB,AD,ls(3),BR(1),
+      EN,
+      lg(5),ic(1),lg(9),SHL,AN,IF,
         lg(2),ic(1),SHL,lg(3),ic(18),ML,s16(oTB0),lg(2),ic(1),AD,ls(2),
       EN,
       lg(3),ic(1),AD,ls(3),BR(0),
@@ -425,17 +425,17 @@ Z=z;cW=v;H32[4]=b;H32[5]=a;H32[6]=e;cF=f;H32[3]=z.l-1-b;if(a>H32[3])return;
 if(!b){let o=z.v[v];J.set(o);let q=fR[(gS(o)<<11)|gX(o,28,11,2)],c=q>>4,s=q&15,t=T[(gX(o,8,7,3)<<4)|s],h=wg1(c*W+t);if(h>e)return;let p=gP(o,0,8),x=h>a?h:a,y=mn(e,H32[3]);for(let d=x;d<=y;d++){if(d>H32[3])break;wp0(c,s,t,p,d,1);if(H32[0]>H32[1])return;}return;}
 J.set(z.v[v]);wdf(0,6,gP(z.v[v],0,8));
 },
-CP=[2e6,4e6,2e7,6e7,24e6],SH='00800990118022800aa0199033800bb11aa129911bb12aa1399144810cc11cc249923aa22bb255820dd21dd32cc366743bb34aa359930ee368831ee32dd33cc34bb35aa3',
+CP=[2e6,4e6,2e7,6e7,24e6],SH='00800990118022800aa0199033800bb11aa129911bb12aa1399144810cc11cc249923aa22bb255820dd259934aa31dd32cc33bb366740ee368831ee32dd33cc34bb35aa3',
 TI=[60,90,110,120,35,60,95,105,25,52,85,95,20,45,78,92,0,0,35,65],
 ev=(z,i,v,g)=>{let s=parseInt(SH.slice(i*4,i*4+4),16);H32[1]=mn(g,H32[0]+CP[s&15]);rs(z,v,s>>12,(s>>8)&15,(s>>4)&15);};
 function sv(cs){
 let a=cs.map(o=>{let v=iv(o);return{o,v:[o,cA(1,o),cA(2,o),v,cA(1,v),cA(2,v)],b:0,l:25};});
 H32[2]=1e9;for(let z of a){if(iS(z.o)){z.b=[];z.l=0;continue;}H32[1]=H32[0]+3e5;for(let d=0;d<13&&!z.b;d++)for(let v=0;v<6&&!z.b;v++)rs(z,v,0,d,d,12);}
 H32[2]=E;
-for(let i=0;i<15&&!X;i++){if(i==10&&nw()-T0>=45500){X=1;break;}for(let z of a){if(X||z.l<=(i<10?14:15))continue;for(let v=0;v<6&&!X;v++)ev(z,i,v,1e9);}}
-let B0=136e6,C0=(B0/6)|0,ns=D(a.length).fill(90),nc=C0;H32[0]=0;H32[2]=E;
+for(let i=0;i<15&&!X;i++){if(i==10&&nw()-T0>=44000){X=1;break;}for(let z of a){if(X||z.l<=(i<10?14:15))continue;for(let v=0;v<6&&!X;v++)ev(z,i,v,1e9);}}
+let B0=180e6,C0=15e6,ns=D(a.length).fill(90),nc=C0;H32[0]=0;H32[2]=E;
 while(H32[0]<B0&&!X){
-if(H32[0]>=nc){while(H32[0]>=nc)nc+=C0;if(nw()-T0>=45500)break;}
+if(H32[0]>=nc){while(H32[0]>=nc)nc+=C0;if(nw()-T0>=44000)break;}
 let pk=-1,bp=-1e9;
 for(let i=0;i<a.length;i++){let u=ns[i],l=a[i].l;if(u>=204||l<16)continue;let j=(u/6)|0;if(j>28&&l<18)continue;let p=TI[(j<21?0:j<24?4:j<27?8:j<29?12:16)+(l>18?3:l-16)]*100-u;if(p>bp){bp=p;pk=i;}}
 if(pk<0)break;
