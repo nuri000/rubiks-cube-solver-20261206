@@ -1,6 +1,6 @@
 import*as fs from'node:fs';
 const nw=()=>performance.now(),T0=nw(),V=Math.imul,mn=Math.min,H=0x9e3779b1,K=40320,W=2187,N1=64430,N2=2768,CG=(N2*W+1)>>1,E=1<<17,GM=E-1,F='URFDLB',
-WM=new WebAssembly.Memory({initial:640}),MB=WM.buffer;
+WM=new WebAssembly.Memory({initial:928}),MB=WM.buffer;
 let mo=0;
 const al=(C,n)=>{let b=C.BYTES_PER_ELEMENT;mo=(mo+b-1)&~(b-1);let v=new C(MB,mo,n);mo+=n*b;return v;},
 I16=Int16Array,U8=Uint8Array,U16=Uint16Array,I32=Int32Array,A=(n=40)=>new U8(n),B=n=>new U16(n),D=n=>new I32(n),
@@ -37,10 +37,11 @@ gP=(a,o,n)=>{let r=0,i=0;for(;i<n-1;i++){let c=0,v=a[o+i];for(let j=i+1;j<n;j++)
 sP=(a,o,n,r,b=0)=>{let v=(1<<n)-1,f=n>4?5040:6;for(let i=0;i<n;i++){let q=(r/f)|0;r-=q*f;if(i<n-1)f=(f/(n-1-i))|0;for(let t=0,u=0;u<n;u++)if(v&(1<<u)){if(t==q){a[o+i]=b+u;v^=1<<u;break;}t++;}}},
 fM=B(36864),tM=al(U16,39366),sM=B(8910),U=al(U16,K*18),cM=B(K*10),R=al(U16,K*18),L2M=al(U8,4),
 eM=B(K*10),zM=A(240),T=al(U16,W*16),cC=B(K*16),eC=B(K*16),zC=A(384),tD=al(U8,W),
-fR=al(I32,1013760).fill(-1),fT=al(I32,N1*18),fD=al(U8,N1),b4=al(I32,1<<10),b5=al(I32,1<<13),b6=al(I32,1<<16),b7=al(I32,1<<19),l8=al(I32,(N1*W+31)>>>5),
+fR=al(I32,1013760).fill(-1),fT=al(I32,N1*18),fD=al(U8,N1),b4=al(I32,1<<10),b5=al(I32,1<<13),b6=al(I32,1<<16),b7=al(I32,1<<19),l8=al(I32,(N1*W+31)>>>5),l9=al(I32,(N1*W+31)>>>5),
 pC=A(K*24),pE=A(K*24),pM=A(K),cR=al(I32,K).fill(-1),cGA=al(U8,CG*3),cG=[0,1,2].map(i=>cGA.subarray(i*CG,(i+1)*CG)),
+c1=al(I32,N2*18),cs=al(U16,N2),tB0=al(U16,W),ng=al(U8,8),
 VM=al(U8,126),VL=al(U8,7),Q=al(U8,18),VS=al(U8,2016),gK=new Float64Array(E),gV=A(E);
-L2M.set([4,7,13,16]);
+L2M.set([4,7,13,16]);ng.set([3,5,6,8,12,14,15,17]);
 let uLB=L2M[0]*K;
 for(let m=0;m<18;m++)Q[m]=(m/3)|0;
 for(let l=0;l<7;l++){let n=0;for(let m=0;m<18;m++){let f=Q[m];if(l<6&&(f==l||f==l-3))continue;VM[l*18+n++]=m;}VL[l]=n;for(let s=0;s<16;s++)for(let i=0;i<n;i++)VS[(s*7+l)*18+i]=SV[s*18+VM[l*18+i]];}
@@ -57,14 +58,14 @@ ob(1013760,fR,f0,fS,(i,s)=>(sC[(i>>11)*16+s]<<11)|(fP[(i&2047)*16+s]^sx[(i>>11)*
 for(i=0;i<N1;i++){let r=f0[i],a=r>>11,e=r&2047;b=i*18;for(m=0;m<18;m++)fT[b+m]=fR[(sM[a*18+m]<<11)|fM[e*18+m]];}
 b1(fD,fT,N1);
 const mP=(i,d)=>{l8[i>>>5]|=1<<i;if(d<8){let x=V(i,H),m=(1<<x)|(1<<(x>>>5))|(1<<(x>>>10));b7[x>>>13]|=m;if(d<7){b6[x>>>16]|=m;if(d<6){b5[x>>>19]|=m;if(d<5)b4[x>>>22]|=m;}}}},
-ng=[3,5,6,8,12,14,15,17],nx=D(12e5),sb=(fr,mR,mv,st,tb,fm)=>{
+nx=D(12e5),sb=(fr,mR,mv,st)=>{
 for(let dp=0;dp<mR;dp++){
-let nd=dp+1,s0=dp<mR-1,mL=fm&&!dp?8:18,nl=0,ad=(a,e)=>{let ix=a*W+e;if(tb?tb[ix]<9:l8[ix>>>5]&(1<<ix))return 0;if(tb)tb[ix]=nd;else mP(ix,nd);if(s0)nx[nl++]=(a<<12)|e;return 1;};
-for(let i=0;i<fr.length;i++){let q=fr[i],cb=(q>>>12)*18,o=(q&4095)*18;for(let j=0;j<mL;j++){let m=fm&&!dp?fm[j]:j,f=mv[cb+m],a=f>>4,e=T[tM[o+m]|(f&15)];if(ad(a,e)){let sf=st[a];if(sf-1)for(let k=1;k<16;k++)if(sf&(1<<k))ad(a,T[(e<<4)|k]);}}}
+let nd=dp+1,s0=dp<mR-1,nl=0,ad=(a,e)=>{let ix=a*W+e;if(l8[ix>>>5]&(1<<ix))return 0;mP(ix,nd);if(s0)nx[nl++]=(a<<12)|e;return 1;};
+for(let i=0;i<fr.length;i++){let q=fr[i],cb=(q>>>12)*18,o=(q&4095)*18;for(let m=0;m<18;m++){let f=mv[cb+m],a=f>>4,e=T[tM[o+m]|(f&15)];if(ad(a,e)){let sf=st[a];if(sf-1)for(let k=1;k<16;k++)if(sf&(1<<k))ad(a,T[(e<<4)|k]);}}}
 if(s0)fr=nx.slice(0,nl);
 }
 };
-mP(0,0);sb([0],8,fT,fS,0,0);
+mP(0,0);sb([0],8,fT,fS);
 let p8=A(8),q8=A(8),r8=(a,b,o)=>{for(let k=0;k<8;k++)q8[k]=a[b[o+k]];return gP(q8,0,8);},qC=(a,b,o)=>{for(let k=0;k<8;k++)q8[k]=a[o+p8[b[o+k]]];return gP(q8,0,8);};
 for(i=0;i<K;i++){
 sP(p8,0,8,i);let a=i*18,b=i*10,e=i*16;
@@ -76,15 +77,16 @@ c=mk();for(i=0;i<24;i++){sP(c,24,4,i,8);for(j=0;j<10;j++)zM[i*10+j]=gP(P(c,M[G1[
 const b2=(tb,mv)=>{tb.fill(255);tb[0]=0;let q=D(K*24);for(h=0,t=1;h<t;){let st=q[h++],p=st>>>5,o=st&31,x=tb[p*24+o]+1,pb=p*10,ob=o*10;for(j=0;j<10;j++){let a=mv[pb+j],e=zM[ob+j],y=a*24+e;if(tb[y]>254){tb[y]=x;q[t++]=(a<<5)|e;}}}};
 b2(pC,cM);b2(pE,eM);
 for(i=0;i<K;i++){for(j=0,m=255,b=i*24;j<24;j++)if(pC[b+j]<m)m=pC[b+j];pM[i]=m;}
-let c0=B(N2),cs=B(N2),c1=D(N2*18),tG=A(N2*W);
+let c0=B(N2),tG=new U8(MB,l9.byteOffset,N2*W);
 ob(K,cR,c0,cs,(i,s)=>cC[i*16+s]);
 for(i=0;i<N2;i++){let a=c0[i]*18,e=i*18;for(m=0;m<18;m++)c1[e+m]=cR[U[a+m]];}
 for(i=0;i<K;i++)cR[i]=(((cR[i]>>4)*W)<<4)|(cR[i]&15);
 for(let k=2;k<5;k++){
-tG.fill(9);let nl=0;for(i=0;i<N2;i++)if(pM[c0[i]]<=k){tG[i*W]=0;nx[nl++]=i<<12;}
-sb(nx.slice(0,nl),k<4?7:6,c1,cs,tG,ng);
+tG.fill(9);for(i=0;i<N2;i++)if(pM[c0[i]]<=k)tG[i*W]=0;
+wCG(k<4?7:6);
 let tb=cG[k-2];for(i=0;i<tb.length;i++)tb[i]=tG[i<<1]|(tG[(i<<1)|1]<<4);
 }
+l9.fill(0);wL9();
 gh(gk(0,0,0)+1,0);
 let fc=[0],fe=[0],nc=B(8192),ne=D(8192);
 for(let d=0;d<7;d++){
@@ -129,12 +131,13 @@ NW.set([3,6,12,15]);
 for(let i=0;i<11;i++)FB[i]=1024>>i;
 for(let s=0,p=729;s<7;s++,p/=3)for(let d=1;d<3;d++)for(let o=0;o<3;o++)TD[(d-1)*24+s*3+o]=((o+d)%3-o)*p;
 const bW=()=>{
-let oCG=cGA.byteOffset,oL8=l8.byteOffset,oB4=b4.byteOffset,oB5=b5.byteOffset,oB6=b6.byteOffset,oB7=b7.byteOffset,
+let oCG=cGA.byteOffset,oL8=l8.byteOffset,oL9=l9.byteOffset,oB4=b4.byteOffset,oB5=b5.byteOffset,oB6=b6.byteOffset,oB7=b7.byteOffset,
 oCR=cR.byteOffset,oSR=SR.byteOffset,oT=T.byteOffset,oR=R.byteOffset,oU=U.byteOffset,oTM=tM.byteOffset,
 oFT=fT.byteOffset,oFR=fR.byteOffset,oTD0=tD.byteOffset,oFD=fD.byteOffset,oSM=SM.byteOffset,oVM=VM.byteOffset,
 oVL=VL.byteOffset,oQ=Q.byteOffset,oVS=VS.byteOffset,oPP=pP.byteOffset,oBR=bR.byteOffset,oJ=J.byteOffset,
 oEP=eP.byteOffset,oCP=cP.byteOffset,oMF=MF.byteOffset,oFC=FCF.byteOffset,oFE=FEF.byteOffset,oNW=NW.byteOffset,
 oL2=L2M.byteOffset,oMS=mS.byteOffset,oFB=FB.byteOffset,oTD=TD.byteOffset,
+oC1=c1.byteOffset,oCS=cs.byteOffset,oTB0=tB0.byteOffset,oNG=ng.byteOffset,
 uv=n=>{let r=[];do{let b=n&127;n>>>=7;r.push(n?b|128:b);}while(n);return r;},
 sv=n=>{n|=0;let r=[];for(;;){let b=n&127;n>>=7;if((!n&&!(b&64))||(n==-1&&(b&64))){r.push(b);return r;}r.push(b|128);}},
 vc=a=>[...uv(a.length),...a.flat()],sc=(i,b)=>[i,...uv(b.length),...b],
@@ -142,7 +145,7 @@ st=s=>[s.length,...[...s].map(c=>c.charCodeAt(0))],
 ft=(p,r)=>[0x60,...uv(p.length),...p,...uv(r.length),...r],I=0x7f,
 lg=i=>[0x20,i],ls=i=>[0x21,i],lt=i=>[0x22,i],ic=n=>[0x41,...sv(n)],
 l32=(o=0)=>[0x28,2,...uv(o)],l8b=(o=0)=>[0x2d,0,...uv(o)],l16s=(o=0)=>[0x2e,1,...uv(o)],l16=(o=0)=>[0x2f,1,...uv(o)],
-s32=(o=0)=>[0x36,2,...uv(o)],s8=(o=0)=>[0x3a,0,...uv(o)],
+s32=(o=0)=>[0x36,2,...uv(o)],s8=(o=0)=>[0x3a,0,...uv(o)],s16=(o=0)=>[0x3b,1,...uv(o)],
 BL=[0x02,0x40],LP=[0x03,0x40],IF=[0x04,0x40],EL=[0x05],EN=[0x0b],BR=d=>[0x0c,d],BI=d=>[0x0d,d],RT=[0x0f],CL=f=>[0x10,f],SL=[0x1b],
 EZ=0x45,EQ=0x46,NE=0x47,LT=0x48,GT=0x4a,LE=0x4c,GE=0x4e,AD=0x6a,SB=0x6b,ML=0x6c,RU=0x70,AN=0x71,OR=0x72,XR=0x73,SHL=0x74,SRS=0x75,SRU=0x76,
 rH=i=>[ic(0),l32(i*4)],wH=(i,v)=>[ic(0),v,s32(i*4)],
@@ -151,6 +154,7 @@ bm=lh=>[ic(1),lg(lh),SHL,ic(1),lg(lh),ic(5),SRU,SHL,OR,ic(1),lg(lh),ic(10),SRU,S
 ggW=(la,lmx)=>[ic(0),lg(la),ic(2),SB,ic(CG),ML,lg(la),ic(2),LT,SL,ic(oCG),AD,ic(0),lg(la),lmx,LT,SL];
 const fG1=fn(2,
   lg(0),EZ,IF,ic(0),RT,EN,
+  lg(0),ic(5),SRU,ic(2),SHL,l32(oL9),ic(1),lg(0),SHL,AN,EZ,IF,ic(10),RT,EN,
   lg(0),ic(5),SRU,ic(2),SHL,l32(oL8),ic(1),lg(0),SHL,AN,EZ,IF,ic(9),RT,EN,
   lg(0),ic(H),ML,ls(1),bm(1),ls(2),
   lg(1),ic(13),SRU,ic(2),SHL,l32(oB7),lg(2),AN,lg(2),NE,IF,ic(8),RT,EN,
@@ -170,6 +174,47 @@ const fCG=fn(2,
   lg(4),ic(2),EQ,IF,cgChk([rH(7),lg(1),AD,ic(1),SHL,l16(oR)],1),EN,
   lg(4)
 );
+const p1L=(md)=>[
+  ic(0),ls(16),BL,LP,lg(16),lg(15),GE,BI(1),BL,
+    lg(14),lg(16),AD,l8b(oVS),ls(18),
+    ...(md==0?[
+      lg(10),lg(18),AD,ic(1),SHL,l16(oTM),ls(23),
+      lg(23),ic(4),SRU,l8b(oTD0),lg(11),GT,BI(0),
+      lg(9),lg(18),AD,ic(2),SHL,l32(oFT),lt(24),ic(4),SRS,ls(25),
+      lg(25),l8b(oFD),lg(11),GT,BI(0),
+      lg(24),ic(15),AN,ls(26),
+      lg(23),lg(26),OR,ic(1),SHL,l16(oT),ls(17),
+      lg(11),ic(3),GT,IF,
+        lg(25),ic(W),ML,lg(17),AD,ic(H),ML,ls(24),bm(24),ls(29),
+        lg(24),lg(28),SRU,ic(2),SHL,lg(27),AD,l32(0),lg(29),AN,lg(29),NE,BI(1),
+      EN,
+    ]:md==1?[
+      lg(9),lg(18),AD,ic(2),SHL,l32(oFT),lt(24),ic(4),SRS,ls(25),
+      lg(11),ic(6),EQ,IF,lg(25),l8b(oFD),ic(6),GT,BI(1),EN,
+      lg(24),ic(15),AN,ls(26),
+      lg(10),lg(18),AD,ic(1),SHL,l16(oTM),lt(23),lg(26),OR,ic(1),SHL,l16(oT),ls(17),
+      lg(25),ic(W),ML,lg(17),AD,ic(H),ML,ls(24),bm(24),ls(29),
+      lg(24),lg(28),SRU,ic(2),SHL,lg(27),AD,l32(0),lg(29),AN,lg(29),NE,BI(0),
+    ]:[
+      lg(9),lg(18),AD,ic(2),SHL,l32(oFT),lt(24),ic(4),SRS,ls(25),
+      lg(24),ic(15),AN,ls(26),
+      lg(10),lg(18),AD,ic(1),SHL,l16(oTM),lg(26),OR,ic(1),SHL,l16(oT),ls(17),
+      ...(md==2?[
+        lg(25),ic(W),ML,lg(17),AD,lt(29),ic(5),SRU,ic(2),SHL,lg(27),AD,l32(0),ic(1),lg(29),SHL,AN,EZ,BI(0),
+      ]:[]),
+    ]),
+    lg(25),lg(17),OR,EZ,BI(0),
+    lg(13),lg(16),AD,l8b(oVM),ls(24),
+    lg(12),lg(24),AD,ic(1),SHL,l16(oU),ls(30),
+    ...(md<2?[
+      lg(21),IF,lg(21),lg(30),lg(23),lg(20),lg(7),lg(11),CL(3),lt(29),EZ,BI(1),EL,lg(7),ls(29),EN,
+    ]:[lg(7),ls(29)]),
+    lg(6),lg(24),s8(oPP),
+    lg(25),lg(26),ic(4),SHL,lg(1),OR,l8b(oSM),lg(17),lg(30),lg(11),lg(24),l8b(oQ),lg(6),ic(1),AD,lg(29),CL(4),
+    rH(0),rH(1),GT,lg(6),lg(4),AD,rH(3),GT,OR,IF,RT,EN,
+    ...(md<2?[rH(3),lg(19),NE,IF,rH(3),lt(19),lg(6),SB,lg(4),SB,ls(8),ggW(8,lg(22)),ls(21),EN]:[]),
+  EN,lg(16),ic(1),AD,ls(16),BR(0),EN,EN,RT
+];
 const fP1=fn(23,
   lg(4),EZ,IF,lg(0),lg(2),OR,EZ,IF,lg(6),lg(3),lg(5),ic(-1),lg(5),ic(6),LT,SL,lg(7),CL(0),EN,RT,EN,
   rH(3),lg(6),SB,lg(4),SB,lt(8),ic(0),LT,IF,RT,EN,
@@ -191,40 +236,21 @@ const fP1=fn(23,
   wH(0,[rH(0),ic(2),AD,lt(24)]),
   lg(24),rH(1),GT,IF,RT,EN,
   lg(24),rH(2),GE,IF,CL(1),IF,RT,EN,EN,
-  rH(3),ls(19),lg(1),ic(4),SHL,ls(20),
-  ic(5),ic(4),ic(0),lg(11),ic(7),EQ,SL,lg(11),ic(7),LT,SL,ls(22),
-  ggW(8,lg(22)),ls(21),
-  ic(34),lg(11),ic(3),ML,SB,ls(28),
-  ic(oB4),ic(oB5),ic(oB6),ic(oB7),lg(11),ic(6),EQ,SL,lg(11),ic(5),EQ,SL,lg(11),ic(4),EQ,SL,ls(27),
-  ic(0),ls(16),
-  BL,LP,lg(16),lg(15),GE,BI(1),BL,
-    lg(14),lg(16),AD,l8b(oVS),ls(18),
-    lg(10),lg(18),AD,ic(1),SHL,l16(oTM),ls(23),
-    lg(11),ic(6),LT,IF,lg(23),ic(4),SRU,l8b(oTD0),lg(11),GT,BI(1),EN,
-    lg(9),lg(18),AD,ic(2),SHL,l32(oFT),lt(24),ic(4),SRS,ls(25),
-    lg(11),ic(7),LT,IF,lg(25),l8b(oFD),lg(11),GT,BI(1),EN,
-    lg(24),ic(15),AN,ls(26),
-    lg(23),lg(26),OR,ic(1),SHL,l16(oT),ls(17),
-    lg(11),ic(4),GE,IF,
-      lg(25),ic(W),ML,lg(17),AD,ls(29),
-      lg(11),ic(8),LT,IF,
-        lg(29),ic(H),ML,ls(24),bm(24),ls(29),
-        lg(24),lg(28),SRU,ic(2),SHL,lg(27),AD,l32(0),lg(29),AN,lg(29),NE,BI(2),
-      EL,
-        lg(11),ic(8),EQ,IF,
-          lg(29),ic(5),SRU,ic(2),SHL,l32(oL8),ic(1),lg(29),SHL,AN,EZ,BI(3),
-        EN,
-      EN,
-    EN,
-    lg(25),lg(17),OR,EZ,BI(0),
-    lg(13),lg(16),AD,l8b(oVM),ls(24),
-    lg(12),lg(24),AD,ic(1),SHL,l16(oU),ls(30),
-    lg(21),IF,lg(21),lg(30),lg(23),lg(20),lg(7),lg(11),CL(3),lt(29),EZ,BI(1),EL,lg(7),ls(29),EN,
-    lg(6),lg(24),s8(oPP),
-    lg(25),lg(26),ic(4),SHL,lg(1),OR,l8b(oSM),lg(17),lg(30),lg(11),lg(24),l8b(oQ),lg(6),ic(1),AD,lg(29),CL(4),
-    rH(0),rH(1),GT,lg(6),lg(4),AD,rH(3),GT,OR,IF,RT,EN,
-    rH(3),lg(19),NE,IF,rH(3),lt(19),lg(6),SB,lg(4),SB,ls(8),ggW(8,lg(22)),ls(21),EN,
-  EN,lg(16),ic(1),AD,ls(16),BR(0),EN,EN
+  lg(11),ic(6),LT,IF,
+    rH(3),ls(19),lg(1),ic(4),SHL,ls(20),ic(5),ls(22),ggW(8,lg(22)),ls(21),
+    ic(22),ic(19),lg(11),ic(4),EQ,SL,ls(28),ic(oB4),ic(oB5),lg(11),ic(4),EQ,SL,ls(27),
+    p1L(0),
+  EN,
+  lg(11),ic(8),LT,IF,
+    rH(3),ls(19),lg(1),ic(4),SHL,ls(20),ic(5),ic(4),lg(11),ic(6),EQ,SL,ls(22),ggW(8,lg(22)),ls(21),
+    ic(16),ic(13),lg(11),ic(6),EQ,SL,ls(28),ic(oB6),ic(oB7),lg(11),ic(6),EQ,SL,ls(27),
+    p1L(1),
+  EN,
+  lg(11),ic(10),LT,IF,
+    ic(oL8),ic(oL9),lg(11),ic(8),EQ,SL,ls(27),
+    p1L(2),
+  EN,
+  p1L(3)
 );
 const fP0=fn(1,
   rH(3),lg(4),SB,lt(6),ic(0),LT,IF,RT,EN,
@@ -256,21 +282,19 @@ const fDF=fn(20,
       lg(1),ic(6),LT,IF,lg(13),lg(1),EQ,lg(13),lg(1),ic(3),SB,EQ,OR,BI(1),EN,
       wH(0,[rH(0),ic(1),ic(2),rH(6),ic(7),EQ,SL,AD]),
       rH(0),rH(2),GE,IF,CL(1),IF,RT,EN,EN,
-      lg(5),ls(14),lg(6),ls(15),ic(0),ls(9),
-      BL,LP,lg(9),ic(4),GE,BI(1),
-        lg(13),ic(2),SHL,lg(9),AD,l8b(oFE),l8b(oEP),ls(10),
+      lg(5),ls(14),lg(6),ls(15),
+      [0,1,2,3].map(i=>[
+        lg(13),ic(2),SHL,l8b(oFE+i),l8b(oEP),ls(10),
         lg(14),ic(1),lg(10),SHL,XR,ls(14),
         lg(11),ic(1),AN,IF,lg(15),lg(10),ic(1),SHL,l16(oFB),XR,ls(15),EN,
-        lg(9),ic(1),AD,ls(9),BR(0),
-      EN,EN,
+      ]),
       lg(14),ic(1),SHL,l16s(oMS),ic(11),SHL,lg(15),OR,ic(2),SHL,l32(oFR),lt(16),ic(4),SRS,ls(17),
       lg(16),ic(15),AN,ls(18),
-      lg(7),ls(19),ic(0),ls(9),
-      BL,LP,lg(9),ic(4),GE,BI(1),
-        lg(13),ic(2),SHL,lg(9),AD,l8b(oFC),l8b(oCP),ls(10),
-        lg(19),lg(9),ic(1),AN,ic(24),ML,lg(10),ic(3),ML,AD,lg(8),lg(10),AD,l8b(oJ),AD,ic(1),SHL,l16s(oTD),AD,ls(19),
-        lg(9),ic(1),AD,ls(9),BR(0),
-      EN,EN,
+      lg(7),
+      [0,1,2,3].map(i=>[
+        lg(13),ic(2),SHL,l8b(oFC+i),l8b(oCP),lt(10),ic(3),ML,lg(8),lg(10),AD,l8b(oJ),AD,ic(1),SHL,l16s(oTD+(i&1)*48),AD
+      ]),
+      ls(19),
       lg(19),ic(4),SHL,lg(18),OR,ic(1),SHL,l16(oT),ls(20),
       rH(5),ls(21),
       rH(6),ic(7),EQ,IF,
@@ -283,6 +307,13 @@ const fDF=fn(20,
         rH(5),ic(9),LT,IF,
           lg(17),ic(W),ML,lg(20),AD,CL(2),lt(16),rH(6),GT,BI(2),
           lg(16),lg(21),lg(16),lg(21),GT,SL,ls(21),
+        EL,
+          rH(5),ic(9),EQ,IF,
+            lg(17),ic(W),ML,lg(20),AD,lt(16),ic(5),SRU,ic(2),SHL,l32(oL9),ic(1),lg(16),SHL,AN,EZ,IF,
+              rH(6),ic(9),EQ,BI(4),
+              ic(10),ls(21),
+            EN,
+          EN,
         EN,
       EN,
       rH(6),rH(3),rH(6),rH(3),LT,SL,ls(22),
@@ -323,13 +354,72 @@ const fDF=fn(20,
     lg(11),ic(1),AD,ls(11),BR(0),
   EN,EN
 );
-const types=[ft([I,I,I,I],[]),ft([],[I]),ft([I],[I]),ft([I,I,I,I,I,I],[I]),ft([I,I,I,I,I,I,I,I],[]),ft([I,I,I,I,I,I],[]),ft([I,I,I],[])],
-imps=[[...st('e'),...st('m'),2,0,...uv(640)],[...st('e'),...st('c'),0,0],[...st('e'),...st('t'),0,1]],
-exps=[[...st('g'),0,2],[...st('p'),0,5],[...st('d'),0,6]],
-bin=new U8([0,97,115,109,1,0,0,0,...sc(1,vc(types)),...sc(2,vc(imps)),...sc(3,vc([[2],[3],[4],[5],[6]])),...sc(7,vc(exps)),...sc(10,vc([fG1,fCG,fP1,fP0,fDF]))]);
+const fCGW=fn(15,
+  ic(0),ls(1),BL,LP,lg(1),lg(0),GE,BI(1),
+    lg(1),ic(1),AD,ls(2),
+    ic(18),ic(8),lg(1),SL,ls(3),
+    ic(0),ls(4),BL,LP,lg(4),ic(N2),GE,BI(1),BL,
+      lg(4),ic(W),ML,ls(5),ic(0),ls(6),ic(0),ls(7),
+      BL,LP,lg(7),ic(W),GE,BI(1),
+        lg(5),lg(7),AD,l8b(oL9),lg(1),EQ,IF,lg(6),ic(1),SHL,lg(7),ic(18),ML,s16(oTB0),lg(6),ic(1),AD,ls(6),EN,
+        lg(7),ic(1),AD,ls(7),BR(0),
+      EN,EN,
+      lg(6),EZ,BI(0),
+      ic(0),ls(8),BL,LP,lg(8),lg(3),GE,BI(1),
+        lg(8),lg(8),l8b(oNG),lg(1),SL,ls(9),
+        lg(4),ic(18),ML,lg(9),AD,ic(2),SHL,l32(oC1),lt(10),ic(4),SRS,lt(11),ic(1),SHL,l16(oCS),ls(13),
+        lg(11),ic(W),ML,ls(11),lg(10),ic(15),AN,ls(12),
+        ic(0),ls(7),BL,LP,lg(7),lg(6),GE,BI(1),
+          lg(7),ic(1),SHL,l16(oTB0),lg(9),AD,ic(1),SHL,l16(oTM),lg(12),OR,ic(1),SHL,l16(oT),ls(14),
+          lg(11),lg(14),AD,l8b(oL9),ic(8),GT,IF,
+            lg(11),lg(14),AD,lg(2),s8(oL9),
+            lg(13),ic(1),GT,IF,
+              ic(1),ls(15),BL,LP,lg(15),ic(16),GE,BI(1),
+                lg(13),ic(1),lg(15),SHL,AN,IF,
+                  lg(14),ic(4),SHL,lg(15),OR,ic(1),SHL,l16(oT),ls(10),
+                  lg(11),lg(10),AD,l8b(oL9),ic(8),GT,IF,lg(11),lg(10),AD,lg(2),s8(oL9),EN,
+                EN,
+                lg(15),ic(1),AD,ls(15),BR(0),
+              EN,EN,
+            EN,
+          EN,
+          lg(7),ic(1),AD,ls(7),BR(0),
+        EN,EN,
+        lg(8),ic(1),AD,ls(8),BR(0),
+      EN,EN,
+    EN,lg(4),ic(1),AD,ls(4),BR(0),EN,EN,
+    lg(1),ic(1),AD,ls(1),BR(0),
+  EN,EN
+);
+const fL9=fn(10,
+  ic(0),ls(0),BL,LP,lg(0),ic(N1),GE,BI(1),BL,
+    lg(0),ic(W),ML,ls(1),ic(0),ls(2),ic(0),ls(3),
+    BL,LP,lg(3),ic(W),GE,BI(1),
+      lg(1),lg(3),AD,lt(9),ic(5),SRU,ic(2),SHL,l32(oL8),ic(1),lg(9),SHL,AN,IF,
+        lg(2),ic(1),SHL,lg(3),ic(18),ML,s16(oTB0),lg(2),ic(1),AD,ls(2),
+      EN,
+      lg(3),ic(1),AD,ls(3),BR(0),
+    EN,EN,
+    lg(2),EZ,BI(0),
+    ic(0),ls(4),BL,LP,lg(4),ic(18),GE,BI(1),
+      lg(0),ic(18),ML,lg(4),AD,ic(2),SHL,l32(oFT),lt(5),ic(4),SRS,ic(W),ML,ls(6),
+      lg(5),ic(15),AN,ls(7),
+      ic(0),ls(8),BL,LP,lg(8),lg(2),GE,BI(1),
+        lg(6),lg(8),ic(1),SHL,l16(oTB0),lg(4),AD,ic(1),SHL,l16(oTM),lg(7),OR,ic(1),SHL,l16(oT),AD,lt(9),
+        ic(5),SRU,ic(2),SHL,lt(5),lg(5),l32(oL9),ic(1),lg(9),SHL,OR,s32(oL9),
+        lg(8),ic(1),AD,ls(8),BR(0),
+      EN,EN,
+      lg(4),ic(1),AD,ls(4),BR(0),
+    EN,EN,
+  EN,lg(0),ic(1),AD,ls(0),BR(0),EN,EN
+);
+const types=[ft([I,I,I,I],[]),ft([],[I]),ft([I],[I]),ft([I,I,I,I,I,I],[I]),ft([I,I,I,I,I,I,I,I],[]),ft([I,I,I,I,I,I],[]),ft([I,I,I],[]),ft([I],[]),ft([],[])],
+imps=[[...st('e'),...st('m'),2,0,...uv(928)],[...st('e'),...st('c'),0,0],[...st('e'),...st('t'),0,1]],
+exps=[[...st('g'),0,2],[...st('p'),0,5],[...st('d'),0,6],[...st('c'),0,7],[...st('l'),0,8]],
+bin=new U8([0,97,115,109,1,0,0,0,...sc(1,vc(types)),...sc(2,vc(imps)),...sc(3,vc([[2],[3],[4],[5],[6],[7],[8]])),...sc(7,vc(exps)),...sc(10,vc([fG1,fCG,fP1,fP0,fDF,fCGW,fL9]))]);
 return new WebAssembly.Instance(new WebAssembly.Module(bin),{e:{m:WM,c:ch,t:ce}}).exports;
 };
-let wg1,wp0,wdf;
+let wg1,wp0,wdf,wCG,wL9;
 const rs=(z,v,b,a,e,f=-1)=>{
 Z=z;cW=v;H32[4]=b;H32[5]=a;H32[6]=e;cF=f;H32[3]=z.l-1-b;if(a>H32[3])return;
 if(!b){let o=z.v[v];J.set(o);let q=fR[(gS(o)<<11)|gX(o,28,11,2)],c=q>>4,s=q&15,t=T[(gX(o,8,7,3)<<4)|s],h=wg1(c*W+t);if(h>e)return;let p=gP(o,0,8),x=h>a?h:a,y=mn(e,H32[3]);for(let d=x;d<=y;d++){if(d>H32[3])break;wp0(c,s,t,p,d,1);if(H32[0]>H32[1])return;}return;}
@@ -354,7 +444,7 @@ let u=ns[pk]++;ev(a[pk],(u/6)|0,u%6,B0);
 return a.map(s=>s.b||[]);
 }
 const I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output';
+{let w=bW();wg1=w.g;wp0=w.p;wdf=w.d;wCG=w.c;wL9=w.l;}
 init();
-{let w=bW();wg1=w.g;wp0=w.p;wdf=w.d;}
 const d0=fs.readdirSync(I).sort(),r0=sv(d0.map(d=>pr(fs.readFileSync(`${I}/${d}/cube.txt`,'utf8').trim())));
 d0.map((d,i)=>{fs.mkdirSync(`${O}/${d}`,{recursive:true});fs.writeFileSync(`${O}/${d}/solution.txt`,r0[i].map(m=>F[Q[m]]+['','2',"'"][m%3]).join(' ')+'\n');});
