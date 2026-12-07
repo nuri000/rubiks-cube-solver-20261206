@@ -89,34 +89,36 @@ NW=a8(4),eP=a8(12),cP=a8(8),FB=a16(12),TD=al(Int16Array,48);
 NW.set([3,6,12,15]);for(i=0;i<11;i++)FB[i]=1024>>i;
 for(s=0,b=729;s<7;s++,b/=3)for(i=1;i<3;i++)for(j=0;j<3;j++)TD[(i-1)*24+s*3+j]=((j+i)%3-j)*b;
 let bW=()=>{
-let uv=n=>{let r=[];do{let b=n&127;n>>>=7;r.push(n?b|128:b);}while(n);return r;},
-sv=n=>{n|=0;let r=[];for(;;){let b=n&127;n>>=7;if(!n&&!(b&64)||n==-1&&b&64)return r.push(b),r;r.push(b|128);}},
-vc=a=>[...uv(a.length),...a.flat()],sc=(i,b)=>[i,...uv(b.length),...b],st=s=>[1,s.charCodeAt(0)],I=127,
+let uv=n=>{let r=[];for(;n>127;n>>>=7)r.push(n&127|128);return[...r,n];},
+sv=n=>{let r=[];for(n|=0;;){let b=n&127;n>>=7;if(!n&&!(b&64)||n==-1&&b&64)return[...r,b];r.push(b|128);}},
+vc=a=>[...uv(a.length),...a.flat()],sc=(i,b)=>[i,...uv(b.length),...b],I=127,
 MK='G894567CSTRUMFXdfsvlqVprJecmknNLabD12Bg',MV=[gA,l8,l9,b4,b5,b6,b7,cR,SR,T,R,U,tM,fT,fR,tD,fD,SM,VM,VL,Q,VS,pP,bR,J,eP,cP,MF,F0,F1,NW,L2,mS,FB,TD,c1,cs,TB,ng],
-CN={H,W,K,CG,N1,N2},OS='BL?:;RSz=!<>_~+-*%&|^()/',OB=[2,3,4,5,11,15,27,69,70,71,72,74,76,78,106,107,108,112,113,114,115,116,117,118],
-LM={g:32,s:33,t:34,j:12,k:13,c:16},MM={d:[40,2],D:[65,2,116,40,2],a:[45,0],i:[46,1],E:[65,1,116,46,1],u:[47,1],U:[65,1,116,47,1],x:[54,2],p:[58,0],q:[59,1]},
+OS='[{?:;}$!=<>~+-*%&|^()/',OB=[2,3,4,5,11,15,27,69,70,72,74,78,106,107,108,112,113,114,115,116,117,118],
+MM={d:[40,2],D:[65,2,116,40,2],a:[45,0],i:[46,1],E:[65,1,116,46,1],u:[47,1],U:[65,1,116,47,1],x:[54,2],p:[58,0],q:[59,1]},
 o0=k=>MV[MK.indexOf(k)].byteOffset,of=s=>{let[k,d]=s.split('+');return(k=='0'?0:o0(k))+(d?+d:0);},
-as=s=>{let o=[];for(let t of s.match(/[dDaiEuUxqp].(?:\+\d+)?|#-?\d+|#@.|#[A-Z][A-Z0-9]?|[gstnFM][0-9a-v]|[jkcrw]\d|\S/g)){
-let c=t[0],r=t.slice(1),i=OS.indexOf(t),v=parseInt(r,36);
-if(i>=0)o.push(OB[i],...(i<3?[64]:[]));else if(LM[c])o.push(LM[c],v);else if(MM[c])o.push(...MM[c],...uv(of(r)));else if(c=='r')o.push(65,0,40,2,...uv(+r*4));else if(c=='w')o.push(54,2,...uv(+r*4));else if(c=='#')o.push(65,...sv(r[0]=='@'?o0(r[1]):CN[r]??+r));else if(c=='M')o.push(...as(`#1g${r}(#1g${r}#5/(|#1g${r}#10/(|`));else if(c=='n')o.push(...as(`g${r}#1+s${r}j0`));else o.push(...as(`#0s${r}BL`));
+as=s=>{let o=[];for(let t of s.match(/][dDaiEuUxqp].(?:\+\d+)?|#-?\d+|#@.|'[a-z]|[,._@"]\d|\S/g)){
+let c=t[0],r=t.slice(1),n=c.charCodeAt(0),i=OS.indexOf(t);
+o.push(...(n>96&&n<123?[32,n-97]:n>64&&n<91?[33,n-65]:n>47&&n<58?[65,n-48]:i>=0?[OB[i],...(i<3?[64]:[])]:c=="'"?[34,r.charCodeAt(0)-97]:c==']'?[...MM[r[0]],...uv(of(r.slice(1)))]:c=='#'?[65,...sv(r[0]=='@'?o0(r[1]):+r)]:c==','?[65,0,40,2,+r*4]:c=='.'?[54,2,+r*4]:[{_:13,'@':16,'"':12}[c],+r]));
 }return o;},
 fn=(n,s)=>{let b=[...(n?[1,...uv(n),I]:[0]),...as(s),11];return[...uv(b.length),...b];},
-gW='#0g8#2-#CG*g8#2<S#@G+#0g8#5<S',PS='g0#18*s9g2#18*sag3#18*scg5#18*sdg1#7*g5+#18*seg5alsf',PF='g9gi+DFto#4)sp',PH='gp#W*gh+',
-fG=fn(2,`g0z?#0R;g0#5/D9#1g0(&z?#10R;g0#5/D8#1g0(&z?#9R;g0#H*s1M1s2`+[[13,7,8],[16,6,7],[19,5,6],[22,4,5]].map(([a,b,c])=>`g1#${a}/D${b}g2&g2!?#${c}R;`).join('')+'#1'),
-cC0=(e,x)=>`${e}DCt6#4)g2g3g6#15&|aS|UT+t7#1/g0+a0g7#1&#2(/#15&g5>?${x?'#0R':'g4#2&t4z?#0R;'};`,
-fC=fn(2,`g4#1&?${cC0('g1',0)};g4#2=?${cC0('r7g1+UR',1)};g4`),
-pL=d=>`Fggggf~k1Bgegg+aVsi`+(d<2?`gagi+UMsngn#4/adgb>k0${PF}gpafgb>k0go#15&sqgngq|UTsh`+(d==1?`${PH}#H*soMostgogs/#2(gr+d0gt&gt!k0`:''):d<4?`${PF}gpaf#${d+4}>k0go#15&sqgagi+UMtngq|UTsh${PH}#H*soMostgo#${d==2?16:13}/D${d==2?6:7}gt&gt!k0`:`${PF}go#15&sqgagi+UMgq|UTsh`+(d<6?`${PH}tt#5/D${d==4?8:9}#1gt(&zk0`:''))+`gpgh|zk0gdgg+avsogcgo+UUsu`+(d<3?`gl?glgugngkg7gbc3ttzk1:g7st;`:`g7st`)+`g6goppgpgq#4(g1|asghgugbgoaqg6#1+gtc4r0r1>g6g4+r3>|?R;`+(d<3?`r3gj!?r3tjg6-g4-s8${gW}sl;`:'')+`;ng;;R`,
-f1=fn(23,`g4z?g0g2|z?g6g3g5#-1g5#6<Sg7c0;R;r3g6-g4-t8#0<?R;g4#1-tbz?#0r0#1+w0${PS}Fggggf~k1Bgdgg+avth#3%#1=k0ghaq#3%zk0gegg+aVsigagi+UMk0g9gi+DF#4)k0g6ghppg6#1+gcgh+UUghaqg7c0g6#1+r3>?R;;ng;;R;#0r0#2+tow0gor1>?R;gor2~?c1?R;;${PS}gb#7<?r3sjg1#4(sk${gW}slgb#4<?${pL(0)};gb#6<?#22#19gb#4=Sss#@4#@5gb#4=Ssr${pL(1)};${pL(2)};gb#7=?${pL(3)};gb#8=?${pL(4)};gb#9=?${pL(5)};${pL(6)}`),
-f0=fn(1,`r3g4-t6#0<?R;g6#5<?g4#0>?g4#6_?#0g6#2-#CG*g6#2<S#@G+g3g2#4(g1#4(g5g4c3t5z?R;;;;g0g1g2g3g4#6#0g5c4`),
-J3='g3g9+aJ',J4='g4g9+gegd+am',HK='gh#W*gk+',L9='F9g9#12~k1',RT='r0r1>?R;',
-fDf=fn(20,`r0r1>r5r3>|?R;g0#40*t3#40+s4g0#1+r4=?#0s5#0s6#0s7g3#8+s8${L9}${J3}+16sagag9pega#7>?g5#1g9(|s5;g9#11<?g6#1(${J3}+28|s6;n9;;F9g9#8~k1${J3}g9pcg9#7<?g7#3*g8g9+aJ+s7;n9;;Fbgb#4~k1BgbaNtcaqsdg1#6<?gdg1=gdg1#3-=|k1;#0r0#1#2r6#7=S+w0r0r2~?c1?R;;g5seg6sf`+[0,1,2,3].map(i=>`gd#2(an+${i}aesage#1ga(^segb#1&?gfgaUb^sf;`).join('')+`geEa#11(gf|DXtg#4)shgg#15&sig7`+[0,1,2,3].map(i=>`gd#2(ak+${i}acta#3*g8ga+aJ+ED+${(i&1)*48}+`).join('')+`sjgj#4(gi|UTskr5slr6#7=?${HK}#H*sgMgsegg#13/D7ge&ge!k1gg#16/D6ge&ge!?#7glgl#7<Ssl;:r5#9<?${HK}c2tgr6>k2ggglgggl>Ssl:r5#9=?${HK}tg#5/D9#1gg(&z?r6#9=k4#10sl;;;;r6r3r6r3<Ssmglgm>k0gc#40*se${L9}g4g9+ge${J3}+16+am+16pJ+16n9;;g0gcpr#0gbaL#K*w7gc#K*g2+URsagls9BLg9gm>k1g9r3>k1ghgigkgag9#3c5${RT}n9;;;nb;;R;g1#18*s5g1als6Fbgbg6~k1g5gb+avtc#40*se${L9}g9#8<?${J3}sd${J4}pJgegd+am+8${J3}+8+sag4g9+ga#3-gaga#2>SpJ+8;${J3}+16sd${J4}+16pJ+16${J4}+28${J3}+28^pJ+28n9;;g0gcprg0#1+gcaqgc#K*g2+URc6${RT}nb;;`),
-fW=fn(15,`F1g1g0~k1g1#1+s2#18#8g1Ss3F4g4#N2~k1Bg4#W*s5#0s6F7g7#W~k1g5g7+a9g1=?g6#1(g7#18*qBg6#1+s6;n7;;g6zk0F8g8g3~k1g8g8agg1Ss9g4#18*g9+D1ta#4)tbU2sdgb#W*sbga#15&scF7g7g6~k1g7UBg9+UMgc|UTsegbge+a9#8>?gbge+g2p9gd#1>?#1sfBLgf#16~k1gd#1gf(&?ge#4(gf|UTsagbga+a9#8>?gbga+g2p9;;nf;;;;n7;;n8;;;n4;;n1;;`),
-fL=fn(10,`F0g0#N1~k1Bg0#W*s1#0s2F3g3#W~k1g1g3+t9#5/D8t5z?g3#32g9#31&-+s3j1;g5#1g9(&?g2#1(g3#18*qBg2#1+s2;n3;;g2zk0F4g4#18~k1g0#18*g4+DFt5#4)#W*s6g5#15&s7F8g8g2~k1g6g8UBg4+UMg7|UT+t9#5/#2(t5g5d9#1g9(|x9n8;;n4;;;n0;;`),
-ts=[[4,0],[0,1],[1,1],[6,1],[8,0],[6,0],[3,0],[1,0],[0,0]].map(([p,r])=>[96,p,...Array(p).fill(I),r,...Array(r).fill(I)]),
-bin=new U8([0,97,115,109,1,0,0,0,...sc(1,vc(ts)),...sc(2,vc([[...st('e'),...st('m'),2,0,...uv(928)],[...st('e'),...st('c'),0,0],[...st('e'),...st('t'),0,1]])),...sc(3,vc([[2],[3],[4],[5],[6],[7],[8]])),...sc(7,vc([...'gpdcl'].map((c,i)=>[...st(c),0,[2,5,6,7,8][i]]))),...sc(10,vc([fG,fC,f1,f0,fDf,fW,fL]))]);
+BM=x=>`1${x}(1${x}5/(|1${x}#10/(|`,LP=(x,c,b)=>`0${x.toUpperCase()}[{${x}${c}~_1${b}${x}1+${x.toUpperCase()}"0;;`,
+gW=`0i2-#${CG}*i2<$#@G+0i5<$`,PS='a#18*Ac#18*Cd#18*Db7*f+#18*Kf]alLf#18*F',PF="ao+]DF't4)U",PH=`u#${W}*n+`,
+fG=fn(2,`a!?0};a5/]D91a(&!?#10};a5/]D81a(&!?9};a#${H}*B${BM('b')}C`+[[13,7,8],[16,6,7],[19,5,6],[22,4,5]].map(([a,b,c])=>`b#${a}/]D${b}c&c=!?#${c}};`).join('')+'1'),
+cC0=(e,x)=>`${e}]DC'g4)cdg#15&|]aS|]UT+'h1/a+]a0h1&2(/#15&f>?${x?'0}':'e2&\'e!?0};'};`,
+fC=fn(2,`e1&?${cC0('b',0)};e2=?${cC0(',7b+]UR',1)};e`),
+pL=d=>LP('m','l',`[km+]aVO`+(d<2?`co+]UMSs4/]adj>_0${PF}u]afj>_0t#15&Vsv|]UTN`+(d==1?`${PH}#${H}*T${BM('t')}Ytx/2(w+]d0y&y=!_0`:''):d<4?`${PF}u]af#${d+4}>_0t#15&Vco+]UM'sv|]UTN${PH}#${H}*T${BM('t')}Yt#${d==2?16:13}/]D${d==2?6:7}y&y=!_0`:`${PF}t#15&Vco+]UMv|]UTN`+(d<6?`${PH}'y5/]D${d==4?8:9}1y(&!_0`:''))+`un|!_0fm+]avTdt+]UUZ`+(d<3?`r?rzsqhj@3'y!_1:hY;`:`hY`)+ `gt]ppuv4(b|]asnzjt]aqg1+y@4,0,1>ge+,3>|?};`+(d<3?`,3p=!?,3'pg-e-I${gW}R;`:'')+';')+'}',
+f1=fn(18,`e!?ac|!?gdf#-1f6<$h@0;};,3g-e-'i0<?};e1-'j!?0,01+.0${PS}${LP('m','l',"[fm+]av'n3%1=_0n]aq3%!_0km+]aVOco+]UM_0ao+]DF4)_0gn]ppg1+dn+]UUn]aqh@0g1+,3>?};;")}};0,02+'t.0t,1>?};t,2~?@1?};;${PS}j7<?,3Pb4(Q${gW}Rj4<?${pL(0)};j6<?#22#19j4=$X#@4#@5j4=$W${pL(1)};${pL(2)};j7=?${pL(3)};j8=?${pL(4)};j9=?${pL(5)};${pL(6)}`),
+f0=fn(1,`,3e-'g0<?};g5<?e0>?e7<?0g2-#${CG}*g2<$#@G+dc4(b4(fe@3'f!?};;;;abcde60f@4`),
+J3='dj+]aJ',
+fDf=fn(20,`,0,1>,5,3>|?};a#40*'d#40+E0F0G0Hd8+I${LP('j','#12',`${J3}+16Kkj]pek7>?f1j(|F;j#11<?g1(${J3}+28|G;`)}${LP('j','8',`${J3}j]pcj7<?h3*ij+]aJ+H;`)}${LP('l','4',`[l]aN'm]aqNb6<?nb=nb3-=|_1;0,012,67=$+.0,0,2~?@1?};;fOgP`+[0,1,2,3].map(i=>`n2(]an+${i}]aeKo1k(^Ol1&?pk]Ub^P;`).join('')+`o]Ea#11(p|]DX'q4)Rq#15&Sh`+[0,1,2,3].map(i=>`n2(]ak+${i}]ac'k3*ik+]aJ+]ED+${(i&1)*48}+`).join('')+`Tt4(s|]UTU,5V,67=?r#${W}*u+#${H}*Q${BM('q')}Oq#13/]D7o&o=!_1q#16/]D6o&o=!?7vv7<$V;:,59<?r#${W}*u+@2'q,6>_2qvqv>$V:,59=?r#${W}*u+'q5/]D91q(&!?,69=_4#10V;;;;,6,3,6,3<$Wvw>_0m#40*O${LP('j','#12',`ej+o${J3}+16+]am+16]pJ+16`)}am]pr0l]aL#${K}*.7m#${K}*c+]URKvJ[{jw>_1j,3>_1rsukj3@5,0,1>?};j1+J"0;;;`)}`),
+fW=fn(15,LP('b','a',`b1+C8#18b!$D${LP('e','#'+N2,`[e#${W}*F0G${LP('h','#'+W,`fh+]a9b=?g1(h#18*]qBg1+G;`)}g!_0${LP('i','d',`ii]agb$Je#18*j+]D1'k4)'l]U2Nl#${W}*Lk#15&M${LP('h','g',`h]UBj+]UMm|]UTOlo+]a98>?lo+c]p9n1>?1P[{p#16~_1n1p(&?o4(p|]UTKlk+]a98>?lk+c]p9;;p1+P"0;;;;`)}`)};`)}`)),
+fL=fn(10,LP('a','#'+N1,`[a#${W}*B0C${LP('d','#'+W,`bd+'j5/]D8'f!?d#32j#31&-+D"1;f1j(&?c1(d#18*]qBc1+C;`)}c!_0${LP('e','#18',`a#18*e+]DF'f4)#${W}*Gf#15&H${LP('i','c',`gi]UBe+]UMh|]UT+'j5/2('ff]d91j(|]x9`)}`)};`)),
+ts='400111618060301000'.match(/../g).map(([p,r])=>[96,+p,...Array(+p).fill(I),+r,...Array(+r).fill(I)]),
+bin=new U8([0,97,115,109,1,0,0,0,...sc(1,vc(ts)),...sc(2,vc([[1,101,1,109,2,0,...uv(928)],[1,101,1,99,0,0],[1,101,1,116,0,1]])),3,8,7,2,3,4,5,6,7,8,...sc(7,vc([[1,103,0,2],[1,112,0,5],[1,100,0,6],[1,99,0,7],[1,108,0,8]])),...sc(10,vc([fG,fC,f1,f0,fDf,fW,fL]))]);
 return new WebAssembly.Instance(new WebAssembly.Module(bin),{e:{m:WM,c:ch,t:ce}}).exports;
 },
-rs=(z,v,b,a,e,f=-1)=>{Z=z;cW=v;H0[4]=b;H0[5]=a;H0[6]=e;cF=f;H0[3]=z.l-1-b;if(a>H0[3])return;let o=z.v[v];J.set(o);if(!b){let q=fR[gS(o)<<11|gX(o,28,11,2)],c=q>>4,s=q&15,t=T[gX(o,8,7,3)<<4|s],h=wg1(c*W+t);if(h>e)return;let p=gP(o,0,8),y=mn(e,H0[3]);for(let d=h>a?h:a;d<=y&&d<=H0[3];d++){wp0(c,s,t,p,d,1);if(H0[0]>H0[1])return;}return;}wdf(0,6,gP(o,0,8));},
+df=(k,l,p)=>{if(H0[0]>H0[1]||H0[5]>H0[3])return;if(k+1==H0[4])return wdf(k,l,p);let o=J.subarray(k*40,k*40+40),n=J.subarray(k*40+40,k*40+80);for(let i=0;i<VL[l];i++){let m=VM[l*18+i];P(M[m],o,n);bR[k]=m;df(k+1,Q[m],R[m*K+p]);if(H0[0]>H0[1])return;}},
+rs=(z,v,b,a,e,f=-1)=>{Z=z;cW=v;H0[4]=b;H0[5]=a;H0[6]=e;cF=f;H0[3]=z.l-1-b;if(a>H0[3])return;let o=z.v[v];J.set(o);if(!b){let q=fR[gS(o)<<11|gX(o,28,11,2)],c=q>>4,s=q&15,t=T[gX(o,8,7,3)<<4|s],h=wg1(c*W+t);if(h>e)return;let p=gP(o,0,8),y=mn(e,H0[3]);for(let d=h>a?h:a;d<=y&&d<=H0[3];d++){wp0(c,s,t,p,d,1);if(H0[0]>H0[1])return;}return;}df(0,6,gP(o,0,8));},
 CP=[2e6,4e6,2e7,6e7,24e6],SH='00800990118022800aa0199033800bb11aa129911bb12aa1399144810cc11cc249923aa22bb255820dd259934aa32cc31dd366743bb30ee368831ee32dd33cc34bb35aa3',
 TI=[55,86,110,120,35,60,98,108,25,50,90,100,18,42,82,94,0,0,68,74],
 ev=(z,i,v,g)=>{let s=+('0x'+SH.slice(i*4,i*4+4));H0[1]=mn(g,H0[0]+CP[s&15]);rs(z,v,s>>12,s>>8&15,s>>4&15);},
